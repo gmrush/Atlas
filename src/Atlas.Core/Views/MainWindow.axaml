@@ -1,0 +1,95 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Atlas.Core.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="500"
+        x:Class="Atlas.Core.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        
+        CanResize="False"
+        Height="500"
+        Width="500"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Atlas VTT - Login">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Border Background="#535763"
+            BorderBrush="#454852"
+            BorderThickness="4"
+            Padding="10">
+
+        <StackPanel Margin="10"
+                    VerticalAlignment="Top">
+
+		    <TextBlock Text="Atlas"
+                HorizontalAlignment="Center"
+                Foreground="#e4e6ed"
+                FontFamily="Trebuchet MS" FontSize="54" FontWeight="Bold"
+                TextDecorations="Underline"/>
+
+            <TextBlock Text="VTT"
+                HorizontalAlignment="Center"
+                Foreground="#c5c9d4"
+                FontFamily="Trebuchet MS" FontSize="30"/>
+
+            <TextBlock Text="by gmrush"
+                HorizontalAlignment="Center"
+                Foreground="#c5c9d4"
+                FontFamily="Trebuchet MS" FontSize="12"/>
+
+            <TextBlock Text="Server:"
+                HorizontalAlignment="Left" Margin="10,30,0,0"
+                Foreground="#e4e6ed"
+                FontFamily="Trebuchet MS" FontSize="18" FontWeight="Bold"/>
+
+            <TextBox Watermark="Enter server URL or IP address"
+                HorizontalAlignment="Stretch" Margin="10,5,10,0"
+                Foreground="#e4e6ed" Background="#41444d"
+                FontFamily="Trebuchet MS" FontSize="16"/>
+
+            <CheckBox Content="Remember server"
+                HorizontalAlignment="Left" Margin="10,5,0,0"
+                Foreground="#e4e6ed"
+                FontFamily="Trebuchet MS" FontSize="14"
+                x:Name="rememberServerCheckBox"
+                IsChecked="{Binding RememberServerCheckbox}"/>
+
+            <TextBlock Text="Display Name:"
+                HorizontalAlignment="Left" Margin="10,10,0,0"
+                Foreground="#e4e6ed"
+                FontFamily="Trebuchet MS" FontSize="18" FontWeight="Bold"/>
+
+            <TextBox Watermark="Enter display name"
+                HorizontalAlignment="Stretch" Margin="10,5,10,0"
+                Foreground="#e4e6ed" Background="#41444d"
+                FontFamily="Trebuchet MS" FontSize="16"/>
+
+            <TextBlock Text="Server Password:"
+                HorizontalAlignment="Left" Margin="10,10,0,0"
+                Foreground="#e4e6ed"
+                FontFamily="Trebuchet MS" FontSize="18" FontWeight="Bold"/>
+
+            <TextBox Watermark="Enter server password"
+                HorizontalAlignment="Stretch" Margin="10,5,10,0"
+                Foreground="#e4e6ed" Background="#41444d"
+                FontFamily="Trebuchet MS" FontSize="16"
+                PasswordChar="*"/>
+
+            <Button Content="Connect"
+                HorizontalAlignment="Center" Margin="0,15,0,0"   
+                Foreground="#ffffff"
+                FontFamily="Trebuchet MS" FontSize="18"
+                Click="ConnectButtonHandler"/>
+
+            <TextBlock x:Name="connectStatusText"
+                HorizontalAlignment="Center" Margin="10,10,10,0"/>
+
+        </StackPanel>
+    </Border>
+</Window>
